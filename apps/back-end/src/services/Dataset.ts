@@ -173,6 +173,9 @@ export class Dataset {
         return;
 
       const value = itemValues[propIndex];
+      // items with no value for the directory field are not counted
+      if (value == null) return;
+
       // if value is a single string, wrap it in an array
       const valuesToCount = typeof value === "string" ? [value] : value;
 
