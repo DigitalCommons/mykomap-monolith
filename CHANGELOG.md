@@ -1,3 +1,12 @@
+# v4.3.0 - 2026-12-16
+
+## What's Changed
+* getTotals skips items that do not have a directory field by @codev in https://github.com/DigitalCommons/mykomap-monolith/pull/364
+* Submap directory panel field and Any counts every item by @codev in https://github.com/DigitalCommons/mykomap-monolith/pull/365
+
+
+**Full Changelog**: https://github.com/DigitalCommons/mykomap-monolith/compare/v4.2.0...v4.3.0
+
 # v4.2.0 - 2026-10-01
 
 ## What's Changed
