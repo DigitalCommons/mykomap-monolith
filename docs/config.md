@@ -229,7 +229,8 @@ You define them in a top-level submaps field in config.json:
     "lockedFilter": ["data_sources:COMN"],
     "mapBounds": [[-97.5, 43.2], [-89.0, 49.5]],
     "aboutPrefix": "dataset:assets/co-minnesota-about.md",
-    "title": "Co-Minnesota"
+    "title": "Co-Minnesota",
+    "directory_panel_field": "primary_activity"
   }
 }
 ```
@@ -238,6 +239,7 @@ You define them in a top-level submaps field in config.json:
 - mapBounds (optional): overrides ui.map.mapBounds so you can change the initial map view for a submap
 - aboutPrefix (optional): markdown rendered above the normal about panel content
 - title (optional): overrides the browser title
+- directory_panel_field (optional): overrides ui.directory_panel_field so the directory panel lists a different field for a submap. Use it when lockedFilter locks the dataset's own directory field, as locked fields are removed from the directory as well as the filter UI
 
 Without a submap URL param the map shows everything.
 

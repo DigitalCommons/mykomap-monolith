@@ -353,6 +353,7 @@ test("testing SubmapDef validation", async (t) => {
       ],
       aboutPrefix: "dataset:assets/co-minnesota-about.md",
       title: "Co-Minnesota",
+      directory_panel_field: "primary_activity",
     },
   ]);
   expectInvalid(SubmapDef, [
@@ -362,6 +363,10 @@ test("testing SubmapDef validation", async (t) => {
     {
       lockedFilter: ["data_sources:COMN"],
       mapBounds: [[-97.5, 43.2]],
+    },
+    {
+      lockedFilter: ["data_sources:COMN"],
+      directory_panel_field: 5,
     },
   ]);
 });

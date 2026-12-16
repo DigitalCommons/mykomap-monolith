@@ -406,6 +406,14 @@
                 }
               ]
             }
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "description": "the item property to total by, defaults to the dataset's ui.directory_panel_field",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "operationId": "getTotals",
@@ -1045,6 +1053,9 @@
                             "type": "string"
                           },
                           "title": {
+                            "type": "string"
+                          },
+                          "directory_panel_field": {
                             "type": "string"
                           }
                         },

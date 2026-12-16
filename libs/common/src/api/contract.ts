@@ -144,11 +144,14 @@ const MapBounds = z.tuple([
 // mapBounds - optional - is the starting view of the map
 // aboutPrefix - optional - is text to prefix to the about box
 // title - optional - adjusts the map title
+// directory_panel_field - optional - is the field listed in the directory
+//   panel, in place of ui.directory_panel_field
 const SubmapDef = z.object({
   lockedFilter: z.array(QName).nonempty(),
   mapBounds: MapBounds.optional(),
   aboutPrefix: z.string().optional(),
   title: z.string().optional(),
+  directory_panel_field: z.string().optional(),
 });
 const ConfigData = z.object({
   prefixes: PrefixIndex,
@@ -380,6 +383,14 @@ export const contract = c.router({
         .openapi({
           description:
             "restricts the totals to items matching these taxonomy filters",
+        }),
+      field: z
+        .string()
+        .optional()
+        .openapi({
+          description:
+            "the item property to total by, defaults to the dataset's " +
+            "ui.directory_panel_field",
         }),
     }),
     responses: {

@@ -152,15 +152,19 @@ export class Dataset {
   getLocations = (): fs.ReadStream =>
     fs.createReadStream(path.join(this.folderPath, "locations.json"), "utf8");
 
-  // Totals per directory_panel_field value
+  // Totals per value of a field, plus "any" which counts every matching item
   // Takes filters with propName:value to restrict items e.g. for a submap's
   //   locked filters
-  getTotals = (filters?: string[]) => {
+  // Takes the field to total by, which defaults to directory_panel_field
+  //   e.g. for a submap with its own directory field
+  getTotals = (filters?: string[], field?: string) => {
     const totals: Record<string, number> = {
       any: 0,
     };
 
-    const propId = this.config.ui.directory_panel_field;
+    if (field !== undefined && !this.propDefs[field]?.isFiltered())
+      throw new HttpError(400, `Unknown property name '${field}'`);
+    const propId = field ?? this.config.ui.directory_panel_field;
     const propIndex = this.searchablePropIndexMap[propId];
     const propMatchers = this.makeFilterMatchers(filters);
 
@@ -172,8 +176,10 @@ export class Dataset {
       )
         return;
 
+      totals.any = 1 + (totals.any ?? 0);
+
       const value = itemValues[propIndex];
-      // items with no value for the directory field are not counted
+      // items with no value for the field only count towards any
       if (value == null) return;
 
       // if value is a single string, wrap it in an array
@@ -182,7 +188,6 @@ export class Dataset {
       valuesToCount.forEach((value) => {
         totals[value] = 1 + (totals[value] ?? 0);
       });
-      totals.any = 1 + (totals.any ?? 0);
     });
 
     return totals;
