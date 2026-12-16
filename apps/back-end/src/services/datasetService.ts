@@ -121,9 +121,13 @@ export const getDatasetLocations = (datasetId: string): fs.ReadStream => {
   return dataset.getLocations();
 };
 
-export const getTotals = (datasetId: string, filter?: string[]) => {
+export const getTotals = (
+  datasetId: string,
+  filter?: string[],
+  field?: string,
+) => {
   const dataset = getDatasetOrThrow404(datasetId);
-  return dataset.getTotals(filter);
+  return dataset.getTotals(filter, field);
 };
 
 export const searchDataset = (

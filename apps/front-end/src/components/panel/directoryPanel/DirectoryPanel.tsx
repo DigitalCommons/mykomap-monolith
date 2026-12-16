@@ -10,7 +10,7 @@ import { selectDirectoryOptions } from "./directorySlice";
 import { selectLockedFilter } from "../searchPanel/searchSlice";
 import { getTotals } from "../../../services";
 import { getDatasetId } from "../../../utils/window-utils";
-import { selectCustomMarkers } from "../../../app/configSlice";
+import { selectCustomMarkers, selectSubmap } from "../../../app/configSlice";
 import { getDirectoryIconSrc } from "./getDirectoryIconSrc";
 
 const StyledDirectoryPanel = styled(Box)(() => ({
@@ -26,7 +26,7 @@ const StyledDirectoryPanel = styled(Box)(() => ({
   },
 }));
 
-const fetchResults = async (lockedFilter: string[]) => {
+const fetchResults = async (lockedFilter: string[], field?: string) => {
   const datasetId = getDatasetId();
   if (datasetId == null) {
     return { failed: true };
@@ -36,6 +36,7 @@ const fetchResults = async (lockedFilter: string[]) => {
     params: { datasetId },
     query: {
       filter: lockedFilter.length > 0 ? lockedFilter : undefined,
+      field,
     },
   });
 
@@ -66,6 +67,10 @@ const DirectoryPanel = () => {
   const directoryOptions = useAppSelector(selectDirectoryOptions);
   const customMarkers = useAppSelector(selectCustomMarkers);
   const lockedFilter = useAppSelector(selectLockedFilter);
+  // Only a submap with its own directory field needs to name it, otherwise
+  // the back-end totals by the dataset's directory field
+  const submapDirectoryField =
+    useAppSelector(selectSubmap)?.directory_panel_field;
   const activeValue = directoryOptions.value;
 
   const [resultsTotals, setResultsTotals] = useState<Record<string, number>>(
@@ -73,11 +78,11 @@ const DirectoryPanel = () => {
   );
 
   useEffect(() => {
-    fetchResults(lockedFilter).then((results) => {
+    fetchResults(lockedFilter, submapDirectoryField).then((results) => {
       if (results && !results.failed && results.resultsTotals)
         setResultsTotals(results.resultsTotals);
     });
-  }, [lockedFilter]);
+  }, [lockedFilter, submapDirectoryField]);
 
   return (
     <>

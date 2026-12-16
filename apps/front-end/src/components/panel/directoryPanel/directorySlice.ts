@@ -1,7 +1,7 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { createAppSlice } from "../../../app/createAppSlice";
 import { selectFilterOptions } from "../searchPanel/searchSlice";
-import { configLoaded } from "../../../app/configSlice";
+import { configLoaded, resolveSubmap } from "../../../app/configSlice";
 
 interface DirectoryState {
   propId: string;
@@ -22,7 +22,10 @@ export const directorySlice = createAppSlice({
   extraReducers: (builder) => {
     builder.addCase(configLoaded, (state, action) => {
       const config = action.payload;
-      state.propId = config.ui.directory_panel_field;
+      // An active submap can list a different field in the directory
+      state.propId =
+        resolveSubmap(config)?.directory_panel_field ??
+        config.ui.directory_panel_field;
     });
   },
   selectors: {},

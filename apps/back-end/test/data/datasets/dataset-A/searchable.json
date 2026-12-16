@@ -24,7 +24,7 @@
       "test/dc/R000002",
       "pears united 79 rue de la mare aux carats 34090 montpellier france pears coop"
     ],
-    ["GB", "ICA220", "BMT10", ["CUK"], "test/cuk/R000003", "invisible collab"],
+    ["GB", "ICA220", null, ["CUK"], "test/cuk/R000003", "invisible collab"],
     [
       "AU",
       "ICA250",

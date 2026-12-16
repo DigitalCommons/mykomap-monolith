@@ -307,6 +307,52 @@ describe("getTotals", () => {
 
       expect(res.statusCode).toBe(400);
     });
+
+    test("totals counted by the field named in the field param", async (t) => {
+      const res = await fastify.inject({
+        method: "GET",
+        url: "/dataset/dataset-A/totals?field=primary_activity",
+      });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toStrictEqual({
+        any: 7,
+        ICA210: 3,
+        ICA220: 1,
+        ICA230: 1,
+        ICA250: 2,
+      });
+    });
+
+    test("field param combined with a filter", async (t) => {
+      const res = await fastify.inject({
+        method: "GET",
+        url: "/dataset/dataset-A/totals?field=primary_activity&filter=country_id:GB",
+      });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toStrictEqual({ any: 4, ICA210: 3, ICA220: 1 });
+    });
+
+    test("items with no value for the field still count towards any", async (t) => {
+      // test/cuk/R000003 has a null typology
+      const res = await fastify.inject({
+        method: "GET",
+        url: "/dataset/dataset-A/totals?field=typology",
+      });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toStrictEqual({ any: 7, BMT20: 4, BMT50: 2 });
+    });
+
+    test("unknown field param returns status code 400", async (t) => {
+      const res = await fastify.inject({
+        method: "GET",
+        url: "/dataset/dataset-A/totals?field=not_a_prop",
+      });
+
+      expect(res.statusCode).toBe(400);
+    });
   });
 
   describe("dataset does not exist", () => {

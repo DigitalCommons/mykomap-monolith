@@ -3,6 +3,7 @@ import { makeStore } from "../../../app/store";
 import { selectDirectoryOptions } from "./directorySlice";
 import { configLoaded, setLanguage } from "../../../app/configSlice";
 import mockConfig from "../../../mockApiResponses/mockConfig";
+import * as windowUtils from "../../../utils/window-utils";
 
 interface LocalTestContext {
   store: AppStore;
@@ -12,6 +13,10 @@ describe<LocalTestContext>("directory reducer", (it) => {
   beforeEach<LocalTestContext>((context) => {
     const store = makeStore();
     context.store = store;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("should handle configLoaded action", ({ store }) => {
@@ -63,6 +68,49 @@ describe<LocalTestContext>("directory reducer", (it) => {
       ],
       value: "any",
     });
+  });
+
+  it("should use the directory panel field of the active submap", ({
+    store,
+  }) => {
+    vi.spyOn(windowUtils, "getSubmapId").mockReturnValue("test-submap");
+    const submapConfig = {
+      ...mockConfig,
+      submaps: {
+        "test-submap": {
+          lockedFilter: ["country_id:GB"] as [string, ...string[]],
+          directory_panel_field: "primary_activity",
+        },
+      },
+    };
+
+    store.dispatch(configLoaded(submapConfig));
+
+    expect(store.getState().directory.propId).toBe("primary_activity");
+    expect(selectDirectoryOptions(store.getState()).options).toEqual([
+      { value: "any", label: "- any -" },
+      { value: "ICA210", label: "Housing" },
+      { value: "ICA220", label: "Transport" },
+      { value: "ICA230", label: "Utilities" },
+    ]);
+  });
+
+  it("should keep the dataset directory panel field for a submap without one", ({
+    store,
+  }) => {
+    vi.spyOn(windowUtils, "getSubmapId").mockReturnValue("test-submap");
+    const submapConfig = {
+      ...mockConfig,
+      submaps: {
+        "test-submap": {
+          lockedFilter: ["primary_activity:ICA210"] as [string, ...string[]],
+        },
+      },
+    };
+
+    store.dispatch(configLoaded(submapConfig));
+
+    expect(store.getState().directory.propId).toBe("country_id");
   });
 
   it("should handle language change", ({ store }) => {

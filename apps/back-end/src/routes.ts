@@ -110,8 +110,8 @@ export function MykomapRouter(
       return { status: 200, body: item };
     },
 
-    getTotals: async ({ params: { datasetId }, query: { filter } }) => {
-      const body = getTotals(datasetId, filter);
+    getTotals: async ({ params: { datasetId }, query: { filter, field } }) => {
+      const body = getTotals(datasetId, filter, field);
 
       return { status: 200, body };
     },
